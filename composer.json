@@ -1,0 +1,27 @@
+{
+    "name": "pizza4elements/sistema-pizzeria",
+    "description": "Sistema de gestión para Pizza 4 Elementos",
+    "type": "project",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*",
+        "ext-mbstring": "*",
+        "ext-json": "*",
+        "ext-session": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Pizza4Elements\\": "src/"
+        }
+    },
+    "scripts": {
+        "post-install-cmd": [
+            "php scripts/setup.php"
+        ]
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "prefer-stable": true
+    }
+}

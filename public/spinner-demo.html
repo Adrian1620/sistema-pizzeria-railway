@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Spinner Demo</title>
+    <link rel="stylesheet" href="css/pizza-spinner.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .demo-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .demo-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 2px solid #f0f0f0;
+            border-radius: 10px;
+        }
+        
+        .demo-button {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+            transition: transform 0.2s;
+        }
+        
+        .demo-button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .demo-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .demo-form {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .demo-form input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #555;
+            border-bottom: 2px solid #ff6b6b;
+            padding-bottom: 10px;
+        }
+        
+        .code-example {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 10px 0;
+            border-left: 4px solid #ff6b6b;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <h1>🍕 Pizza Spinner Demo</h1>
+        
+        <div class="demo-section">
+            <h2>1. Spinner Principal (Overlay)</h2>
+            <p>Spinner que cubre toda la pantalla con overlay:</p>
+            
+            <button class="demo-button" onclick="showPizzaSpinner('🍕 Procesando pedido...')">
+                Mostrar Spinner (Normal)
+            </button>
+            
+            <button class="demo-button" onclick="showPizzaSpinner('🍕 Preparando pizza...', true)">
+                Mostrar Spinner (Con Rebote)
+            </button>
+            
+            <button class="demo-button" onclick="hidePizzaSpinner()">
+                Ocultar Spinner
+            </button>
+            
+            <div class="code-example">
+showPizzaSpinner('🍕 Procesando pedido...');<br>
+showPizzaSpinner('🍕 Preparando pizza...', true); // Con rebote<br>
+hidePizzaSpinner();
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>2. Spinner en Botones</h2>
+            <p>Spinner que reemplaza el contenido del botón:</p>
+            
+            <button id="btn1" class="demo-button" onclick="procesarAccion('btn1', 'Guardando...')">
+                Guardar Pedido
+            </button>
+            
+            <button id="btn2" class="demo-button" onclick="procesarAccion('btn2', 'Enviando...')">
+                Enviar Notificación
+            </button>
+            
+            <div class="code-example">
+showButtonSpinner('btn1', 'Guardando...');<br>
+hideButtonSpinner('btn1');
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>3. Spinner para Formularios</h2>
+            <p>Spinner que deshabilita el formulario durante el procesamiento:</p>
+            
+            <form id="demo-form" class="demo-form">
+                <input type="text" placeholder="Nombre del cliente" required>
+                <input type="email" placeholder="Email" required>
+                <input type="tel" placeholder="Teléfono" required>
+                <button type="button" onclick="procesarFormulario()" class="demo-button">
+                    Procesar Pedido
+                </button>
+            </form>
+            
+            <div class="code-example">
+showFormSpinner('demo-form', '🍕 Procesando pedido...');<br>
+hideFormSpinner('demo-form');
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>4. Casos de Uso Reales</h2>
+            <p>Simulaciones de procesos reales del sistema:</p>
+            
+            <button class="demo-button" onclick="simularPedido()">
+                🍕 Simular Nuevo Pedido
+            </button>
+            
+            <button class="demo-button" onclick="simularActualizacion()">
+                📝 Simular Actualización
+            </button>
+            
+            <button class="demo-button" onclick="simularEliminacion()">
+                🗑️ Simular Eliminación
+            </button>
+        </div>
+    </div>
+    
+    <script src="js/pizza-spinner.js"></script>
+    <script>
+        function procesarAccion(buttonId, accion) {
+            showButtonSpinner(buttonId, accion);
+            
+            setTimeout(() => {
+                hideButtonSpinner(buttonId);
+                alert('✅ Acción completada: ' + accion);
+            }, 2000);
+        }
+        
+        function procesarFormulario() {
+            showFormSpinner('demo-form', '🍕 Procesando pedido...');
+            
+            setTimeout(() => {
+                hideFormSpinner('demo-form');
+                alert('✅ Pedido procesado exitosamente!');
+                document.getElementById('demo-form').reset();
+            }, 3000);
+        }
+        
+        function simularPedido() {
+            showPizzaSpinner('🍕 Creando nuevo pedido...', true);
+            
+            setTimeout(() => {
+                hidePizzaSpinner();
+                alert('✅ Pedido creado exitosamente!');
+            }, 2500);
+        }
+        
+        function simularActualizacion() {
+            showPizzaSpinner('📝 Actualizando información...');
+            
+            setTimeout(() => {
+                hidePizzaSpinner();
+                alert('✅ Información actualizada!');
+            }, 2000);
+        }
+        
+        function simularEliminacion() {
+            if (confirm('¿Estás seguro de eliminar este elemento?')) {
+                showPizzaSpinner('🗑️ Eliminando...');
+                
+                setTimeout(() => {
+                    hidePizzaSpinner();
+                    alert('✅ Elemento eliminado!');
+                }, 1500);
+            }
+        }
+        
+        // Auto-hide spinner como medida de seguridad
+        autoHideSpinner();
+    </script>
+</body>
+</html>

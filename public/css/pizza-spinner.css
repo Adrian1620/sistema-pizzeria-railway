@@ -1,0 +1,87 @@
+/* Pizza Spinner - Animación de carga personalizada */
+.pizza-spinner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    backdrop-filter: blur(5px);
+}
+
+.pizza-spinner {
+    width: 80px;
+    height: 80px;
+    position: relative;
+    animation: pizza-spin 2s linear infinite;
+}
+
+.pizza-spinner img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.pizza-spinner-text {
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 20px;
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+}
+
+.pizza-spinner-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Animación de rotación */
+@keyframes pizza-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Animación de pulso para el texto */
+@keyframes pizza-pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+.pizza-spinner-text {
+    animation: pizza-pulse 1.5s ease-in-out infinite;
+}
+
+/* Spinner más pequeño para botones */
+.pizza-spinner-small {
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    animation: pizza-spin 1s linear infinite;
+}
+
+.pizza-spinner-small img {
+    width: 100%;
+    height: 100%;
+}
+
+/* Ocultar scrollbar cuando el spinner está activo */
+body.spinner-active {
+    overflow: hidden;
+}
+
+/* Efecto de rebote adicional */
+.pizza-spinner-bounce {
+    animation: pizza-spin 2s linear infinite, pizza-bounce 2s ease-in-out infinite;
+}
+
+@keyframes pizza-bounce {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
